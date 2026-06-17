@@ -129,6 +129,8 @@ def styleInput(): #Done
 
 
 #GLOBAL VARIABLES
+winnerColor = '\033[0;34m'
+resetColor = '\033[0m'
 width = 7 #Standard: 7
 height = 6 #Standard: 6
 winLength = 4 #Standard: 4
@@ -164,7 +166,7 @@ while True:
   getInput(character)
   isPass, winner = winCheck()
   if isPass:
-    message = f"{winner} wins!"
+    message = f"{winnerColor}{winner} wins!{resetColor}"
     break
   elif turns == (width*height):
     message = "It's a tie! That's rare!"
