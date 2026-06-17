@@ -84,6 +84,7 @@ def styleInput(): #Done
 
   #NAME AND COLOUR INPUT
   name1 = input("Player 1, enter your name: ")
+  raw_name1 = name1
   while True:
     try:
       col1 = int(input(f"{name1}, what colour do you want your name and symbols to be? Choose from:\n{', '.join(colourList)}\nEnter choice: "))
@@ -98,6 +99,7 @@ def styleInput(): #Done
   
   colourList.remove(colourList[col1-1])
   name2 = input("\nPlayer 2, enter your name: ")
+  raw_name2 = name2
   while True:
     try:
       col2 = int(input(f"{name2}, what colour do you want your name and symbols to be? Choose from:\n{', '.join(colourList)}\nEnter choice: "))
@@ -125,7 +127,7 @@ def styleInput(): #Done
     except:
       print("That was not an integer that corresponded to a symbol set. Re-enter your choice.")
   input("\nPress Enter to start the game!")
-  return name1, name2, s1, s2
+  return name1, name2, s1, s2, raw_name1, raw_name2
 
 
 #GLOBAL VARIABLES
@@ -145,7 +147,9 @@ for a in range(width):
     board[a].append(' ')
 line = " " + "-".join(lineWidth) + "\n"
 spaceLine = "|" + "|".join(spaceWidth) + "|\n"
-player1, player2, symbol1, symbol2 = styleInput()
+player1, player2, symbol1, symbol2, player1_raw, player2_raw = styleInput()
+blue = '\033[0;34m'
+reset = '\033[0m'
 player1Win = {symbol1}
 player2Win = {symbol2}
 
@@ -164,7 +168,8 @@ while True:
   getInput(character)
   isPass, winner = winCheck()
   if isPass:
-    message = f"{winner} wins!"
+    winner_name = player1_raw if winner == player1 else player2_raw
+    message = f"{blue}{winner_name}{reset} wins!"
     break
   elif turns == (width*height):
     message = "It's a tie! That's rare!"
